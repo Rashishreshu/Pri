@@ -1,10 +1,100 @@
+```html
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Secure Login</title>
-<link rel="stylesheet" href="style.css">
-</head>
 
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+.container{
+background:white;
+padding:40px;
+border-radius:12px;
+width:350px;
+box-shadow:0 15px 30px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+h2{
+margin-bottom:20px;
+color:#333;
+}
+
+.input-group{
+margin-bottom:15px;
+text-align:left;
+}
+
+label{
+font-size:14px;
+color:#555;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-top:5px;
+border:1px solid #ccc;
+border-radius:6px;
+outline:none;
+transition:0.2s;
+}
+
+input:focus{
+border-color:#667eea;
+box-shadow:0 0 5px rgba(102,126,234,0.4);
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:6px;
+background:#667eea;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.2s;
+}
+
+button:hover{
+background:#5563d1;
+}
+
+#message{
+margin-top:15px;
+font-size:14px;
+}
+
+.success{
+color:green;
+}
+
+.error{
+color:red;
+}
+
+</style>
+
+</head>
 <body>
 
 <div class="container">
@@ -13,9 +103,15 @@
 
 <form id="loginForm">
 
-<input type="email" id="email" placeholder="Email" required>
+<div class="input-group">
+<label>Email</label>
+<input type="email" id="email" required>
+</div>
 
-<input type="password" id="password" placeholder="Password" required>
+<div class="input-group">
+<label>Password</label>
+<input type="password" id="password" required>
+</div>
 
 <button type="submit">Login</button>
 
@@ -25,7 +121,31 @@
 
 </div>
 
-<script src="script.js"></script>
+<script>
+
+const form = document.getElementById("loginForm")
+const message = document.getElementById("message")
+
+form.addEventListener("submit", function(e){
+
+e.preventDefault()
+
+const email = document.getElementById("email").value
+const password = document.getElementById("password").value
+
+if(email === "admin@gmail.com" && password === "123456"){
+message.textContent = "Login Successful"
+message.className = "success"
+}
+else{
+message.textContent = "Invalid Email or Password"
+message.className = "error"
+}
+
+})
+
+</script>
 
 </body>
 </html>
+```
